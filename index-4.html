@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Bloom | Sweet Stall Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">🍓</span><div><strong>Sweet Bloom</strong><small>Sweet Stall Studio</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="home">⌂ <span>Dashboard</span></button>
+      <button class="nav-link" data-page="studio">✿ <span>Add a Sweet</span></button>
+      <button class="nav-link" data-page="wardrobe">▦ <span>Sweet Collection</span></button>
+    </nav>
+    <div class="sidebar-note"><span>🍰</span><p>A little sweetness makes every day special.</p></div>
+    <button id="themeToggle" class="theme-toggle">☾ <span>Toggle theme</span></button>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">YOUR LITTLE WORLD OF TREATS</p><h1 id="currentPageName">Dashboard</h1></div>
+      <div class="top-pill">♡ Made with sweetness</div>
+    </header>
+
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div><p class="eyebrow">WELCOME TO SWEET BLOOM</p><h2>Every sweet has<br><em>a little story.</em></h2>
+          <p>Organise your delicious creations, keep your favourites close and grow your sweet collection.</p>
+          <button class="primary-btn" data-go="studio">＋ Add a sweet</button>
+        </div>
+        <div class="hero-art"><span class="sparkle s1">✦</span><span class="cake">🧁</span><span class="sparkle s2">✧</span><span class="berry">🍓</span></div>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon pink">🍬</span><div><small>Total sweets</small><strong id="totalDesigns">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon peach">♥</span><div><small>Favourites</small><strong id="totalFavourites">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon lilac">▦</span><div><small>Categories</small><strong id="totalCategories">0</strong></div></article>
+      </div>
+
+      <div class="section-heading"><div><p class="eyebrow">FRESHLY ADDED</p><h2>Recent sweets</h2></div><button class="text-btn" data-go="wardrobe">View collection →</button></div>
+      <div id="recentDesigns" class="recent-grid"><p class="empty">Your first sweet will appear here!</p></div>
+    </section>
+
+    <section id="page-studio" class="page">
+      <div class="section-heading"><div><p class="eyebrow">CREATE SOMETHING DELICIOUS</p><h2>Sweet creator</h2><p class="muted">Add a treat to your collection.</p></div></div>
+      <div class="studio-layout">
+        <form id="designForm" class="panel form-panel">
+          <input type="hidden" id="editingId">
+          <label>Sweet name<input id="designName" type="text" placeholder="e.g. Strawberry Cupcake" required></label>
+          <div class="two-col">
+            <label>Category<select id="category"><option>Chocolate</option><option>Cakes</option><option>Traditional Sweets</option><option>Cookies</option><option>Ice Cream</option><option>Pastries</option><option>Candies</option><option>Other</option></select></label>
+            <label>Sweet type<select id="dressStyle"><option>Classic</option><option>Special</option><option>Premium</option><option>Mini</option><option>Festival Special</option><option>Seasonal</option></select></label>
+          </div>
+          <div class="two-col">
+            <label>Ingredients<input id="fabric" type="text" placeholder="e.g. Cocoa, milk, flour"></label>
+            <label>Flavour<input id="pattern" type="text" placeholder="e.g. Chocolate"></label>
+          </div>
+          <label>Product details<textarea id="designNotes" rows="3" placeholder="Write a short description..."></textarea></label>
+          <div class="colour-field"><span class="field-title">Choose a display colour</span>
+            <div class="swatches">
+              <button type="button" class="swatch" data-colour="#e8a0ad" style="background:#e8a0ad" aria-label="Rose"></button>
+              <button type="button" class="swatch" data-colour="#c98b69" style="background:#c98b69" aria-label="Caramel"></button>
+              <button type="button" class="swatch" data-colour="#f0c66e" style="background:#f0c66e" aria-label="Vanilla"></button>
+              <button type="button" class="swatch" data-colour="#a8b98b" style="background:#a8b98b" aria-label="Pistachio"></button>
+              <button type="button" class="swatch" data-colour="#b59acb" style="background:#b59acb" aria-label="Berry"></button>
+              <input id="customColour" type="color" value="#e8a0ad" title="Custom colour">
+            </div>
+          </div>
+          <div class="form-actions"><button class="primary-btn" type="submit">Save sweet</button><button class="secondary-btn" type="button" onclick="resetForm()">Clear</button></div>
+        </form>
+        <aside class="preview-panel">
+          <p class="eyebrow">LIVE PREVIEW</p><h3>Your sweet card</h3>
+          <div class="sweet-preview">
+            <div class="preview-illustration" id="previewArt"><span>🧁</span></div>
+            <h3 id="previewName">Untitled Sweet</h3><p id="previewStyle">Classic</p>
+            <span class="preview-label">SWEET BLOOM COLLECTION</span>
+          </div>
+          <p class="muted preview-tip">Your colour and name appear here as you create.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-wardrobe" class="page">
+      <div class="section-heading"><div><p class="eyebrow">ALL YOUR DELICIOUS IDEAS</p><h2>Sweet collection</h2><p class="muted">Edit, save as favourite, download or remove your sweets.</p></div><button class="primary-btn" data-go="studio">＋ Add sweet</button></div>
+      <div class="filter-row"><button class="filter-btn active" data-filter="all">All sweets</button><button class="filter-btn" data-filter="favourites">♥ Favourites</button></div>
+      <div id="wardrobeGrid" class="collection-grid"><p class="empty">No sweets found. Add your first sweet!</p></div>
+    </section>
+    <footer>Made with <span>♥</span> at Sweet Bloom</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
